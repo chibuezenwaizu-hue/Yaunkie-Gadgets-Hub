@@ -29,10 +29,36 @@ function Hero() {
                 </div>
 
                 {/* Right Content */}
-                <div className="flex h-96 w-full max-w-lg items-center justify-center rounded-2xl bg-sky-100">
-                    <p className="text-lg font-semibold text-sky-700">
-                        Hero Image Coming Soon 
-                    </p>
+                <div className="grid grid-cols-2 gap-4 max-w-lg w-full">
+
+                    <div className="rounded-2xl bg-white shadow-lg p-6">
+                        <h3 className="text-sky-600 text-xl font-bold">Smartphones</h3>
+                        <p className="mt-2 text-gray-600">
+                            Latest iPhones, Samsung, Redmi, Infinix and more.
+                        </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-white shadow-lg p-6">
+                        <h3 className="text-sky-600 text-xl font-bold">Laptops</h3>
+                        <p className="mt-2 text-gray-600">
+                            Powerful laptops for work, school and gaming.
+                        </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-white shadow-lg p-6">
+                        <h3 className="text-sky-600 text-xl font-bold">Smart Gadgets</h3>
+                        <p className="mt-2 text-gray-600">
+                            Smartwatches, Airpods, speakers and accessories.
+                        </p>
+                    </div>
+
+                    <div className="rounded-2xl bg-sky-600 text-white shadow-lg p-6">
+                        <h3 className=" text-xl font-bold">Nationwide Delivery</h3>
+                        <p className="mt-2">
+                            Fast, secure and reliable delivery across Nigeria.
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
