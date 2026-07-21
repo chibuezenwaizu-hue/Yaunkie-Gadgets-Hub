@@ -1,35 +1,42 @@
+import { Link } from "react-router-dom";
+import { ShoppingCart, Search, User, Moon } from "lucide-react";
+
 function Navbar() {
     return (
-        <nav className="sticky top-0 z-50 bg-white shadow-md">
+        <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
             <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
                 {/* Logo */}
-                <h1 className="text-2xl font-bold text-sky-600">
+                <div>
+                    <h1 className="text-2xl font-extrabold text-sky-600">
                     Yaunkie Gadgets
-                </h1>
+                    </h1>
 
-                {/* Navigation Links */}
-                <ul className="hidden gap-8 font-medium text-gray-700 md:flex">
-                    <li>
-                        <a href="#" className="transition hover:text-sky-600">Home</a>
-                    </li>
+                    <p className="text-xs text-gray-500">
+                        Quality Gadgets, Smart Deals..
+                    </p>
+                </div>
+                
 
-                    <li>
-                        <a href="#" className="transition hover:text-sky-600">Shop</a>
-                    </li>
-
-                    <li>
-                        <a href="#" className="transition hover:text-sky-600">About</a>
-                    </li>
-
-                    <li>
-                        <a href="#" className="transition hover:text-sky-600">Contact</a>
-                    </li>     
+                {/* Desktop Navigation */}
+                <ul className="hidden items-center gap-8 font-medium md:flex">
+                    <li><Link to="/">Home</Link></li>
+                    <li><Link to="/shop">Shop</Link></li>
+                    <li><Link to="/about">About</Link></li>
+                    <li><Link to="/contact">Contact</Link></li>
                 </ul>
 
-                {/* Right Side */}
-                <button className="rounded-lg bg-sky-600 px-5 py-2 text-white transition hover:bg-sky-700">
-                    Login
-                </button>
+                {/* Icons */}
+                <div className="flex items-center gap-5">
+                    <Search className="cursor-pointer hover:text-sky-600" />
+
+                    <ShoppingCart className="cursor-pointer hover:text-sky-600" />
+
+                    <User className="cursor-pointer hover:text-sky-600" />
+
+                    <Moon className="cursor-pointer hover:text-sky-600" />
+
+                </div>
             </div>
         </nav>
     );
