@@ -1,7 +1,7 @@
 import { useCart } from "../context/CartContext";
 
 function Cart() {
-    const { cart, removeFromCart } = useCart();
+    const { cart, removeFromCart, increaseQuantity, decreaseQuantity } = useCart();
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-10">
@@ -44,6 +44,27 @@ function Cart() {
                                     <p className="mt-2 text-sky-600 font-bold">
                                         ₦{item.price.toLocaleString()}
                                     </p>
+
+                                    <div className="mt-4 flex items-center gap-4">
+
+                                        <button
+                                            onClick={() => decreaseQuantity(item.id)}
+                                            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300"
+                                        >
+                                            -
+                                        </button>
+
+                                        <span className="text-lg font-semibold">
+                                            {item.quantity}
+                                        </span>
+
+                                        <button
+                                            onClick={() => increaseQuantity(item.id)}
+                                            className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-600 text-white hover:bg-sky-700"
+                                        >
+                                            +
+                                        </button>
+                                    </div>
                                 </div>
 
                             </div>

@@ -1,6 +1,7 @@
 import { useCart } from "../../context/CartContext";
 
 type ProductCardProps = {
+    id: number;
     image: string;
     name: string;
     price: number;
@@ -8,13 +9,14 @@ type ProductCardProps = {
 };
 
 function ProductCard({
+    id,
     image,
     name,
     price,
     rating,
 }: ProductCardProps) {
     const { addToCart } = useCart();
-    
+
     return (
         <div className="overflow-hidden rounded-2xl bg-white shadow-lg transition hover:-translate-y-2 hover:shadow-xl">
             {/* Product Image */}
@@ -37,7 +39,7 @@ function ProductCard({
                     <button 
                         onClick={() =>
                             addToCart({
-                                id: Date.now(),
+                                id,
                                 name,
                                 price,
                                 image,
