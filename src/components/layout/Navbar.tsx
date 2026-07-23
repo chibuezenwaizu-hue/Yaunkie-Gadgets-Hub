@@ -1,7 +1,11 @@
+import { useCart } from "../../context/CartContext";
 import { Link } from "react-router-dom";
 import { ShoppingCart, Search, User, Moon } from "lucide-react";
 
 function Navbar() {
+
+    const { cart } = useCart();
+
     return (
         <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
             <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -30,7 +34,15 @@ function Navbar() {
                 <div className="flex items-center gap-5">
                     <Search className="cursor-pointer hover:text-sky-600" />
 
-                    <ShoppingCart className="cursor-pointer hover:text-sky-600" />
+                    <Link to="/cart" className="relative">
+                        <ShoppingCart className="cursor-pointer hover:text-sky-600" />
+
+                        {cart.length > 0 && (
+                            <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
+                                {cart.length}
+                            </span>
+                        )}
+                    </Link>
 
                     <User className="cursor-pointer hover:text-sky-600" />
 

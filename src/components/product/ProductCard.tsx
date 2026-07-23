@@ -1,3 +1,5 @@
+import { useCart } from "../../context/CartContext";
+
 type ProductCardProps = {
     image: string;
     name: string;
@@ -11,6 +13,8 @@ function ProductCard({
     price,
     rating,
 }: ProductCardProps) {
+    const { addToCart } = useCart();
+    
     return (
         <div className="overflow-hidden rounded-2xl bg-white shadow-lg transition hover:-translate-y-2 hover:shadow-xl">
             {/* Product Image */}
@@ -30,7 +34,16 @@ function ProductCard({
                 <p className="mt-2 text-yellow-500"> {rating}/5 </p>
 
                 <div className="mt-6 flex gap-3">
-                    <button className="flex-1 rounded-lg bg-sky-600 py-3 font-semibold text-white hover:bg-sky-700">
+                    <button 
+                        onClick={() =>
+                            addToCart({
+                                id: Date.now(),
+                                name,
+                                price,
+                                image,
+                            })
+                        }
+                        className="flex-1 rounded-lg bg-sky-600 py-3 font-semibold text-white hover:bg-sky-700">
                         Add to Cart
                     </button>
 
