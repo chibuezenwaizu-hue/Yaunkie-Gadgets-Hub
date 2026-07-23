@@ -24,7 +24,7 @@ function ProductCard({
             <div className="p-5">
                 <h3 className="text-xl font-bold text-gray-800"> {name} </h3>
                 <p className="mt-2 text-2xl font-bold text-gray-600">
-                    {price.toLocaleString()}
+                    ₦{price.toLocaleString()}
                 </p>
 
                 <p className="mt-2 text-yellow-500"> {rating}/5 </p>
