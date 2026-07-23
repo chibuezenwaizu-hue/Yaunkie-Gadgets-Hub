@@ -1,7 +1,7 @@
 import { useCart } from "../context/CartContext";
 
 function Cart() {
-    const { cart } = useCart();
+    const { cart, removeFromCart } = useCart();
 
     return (
         <div className="mx-auto max-w-7xl px-6 py-10">
@@ -49,6 +49,7 @@ function Cart() {
                             </div>
 
                             <button
+                                onClick={() => removeFromCart(item.id)}
                                 className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
                             >
                                 Remove
