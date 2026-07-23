@@ -3,6 +3,10 @@ import { useCart } from "../context/CartContext";
 function Cart() {
     const { cart, removeFromCart, increaseQuantity, decreaseQuantity } = useCart();
 
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
     return (
         <div className="mx-auto max-w-7xl px-6 py-10">
 
@@ -21,8 +25,9 @@ function Cart() {
                     </p>
                 </div>
             ) : (
-                <div className="space-y-6">
+            <div className="grid gap-10 lg:grid-cols-3">
                     
+                <div className="space-y-6 lg:col-span-2">
                     {cart.map((item) => (
                         <div
                             key={item.id}
@@ -79,6 +84,45 @@ function Cart() {
                         </div>
                     ))}
                 </div>
+
+                {/* Order Summary */}
+                <div className="h-fit rounded-2xl border bg-white p-6 shadow-lg">
+
+                    <h2 className="mb-6 text-2xl font-bold">
+                        Order Summary
+                    </h2>
+
+                    <div className="space-y-4">
+                        
+                        <div className="flex justify-between">
+                            <span>Items</span>
+                            <span>{cart.length}</span>
+                        </div>
+
+                        <div className="flex justify-between">
+                            <span>Subtotal</span>
+                            <span>₦{total.toLocaleString()}</span>
+                        </div>
+
+                        <div className="flex justify-between">
+                            <span>Delivery</span>
+                            <span className="text-green-600">Free</span>
+                        </div>
+
+                        <div className="flex justify-between text-xl font-bold">
+                            <span>Total</span>
+                            <span>₦{total.toLocaleString()}</span>
+                        </div>
+
+                        <button className="mt-6 w-full rounded-xl bg-sky-600 py-4 font-semibold text-white hover:bg-sky-700">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+                
+
             )}
 
         </div>
