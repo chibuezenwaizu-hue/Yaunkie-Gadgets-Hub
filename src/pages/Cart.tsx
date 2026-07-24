@@ -1,10 +1,15 @@
 import { useCart } from "../context/CartContext";
+import { Link } from "react-router-dom";
 
 function Cart() {
     const { cart, removeFromCart, increaseQuantity, decreaseQuantity } = useCart();
 
     const total = cart.reduce(
         (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
     );
 
     return (
@@ -96,7 +101,7 @@ function Cart() {
                         
                         <div className="flex justify-between">
                             <span>Items</span>
-                            <span>{cart.length}</span>
+                            <span>{totalItems}</span>
                         </div>
 
                         <div className="flex justify-between">
@@ -114,9 +119,11 @@ function Cart() {
                             <span>₦{total.toLocaleString()}</span>
                         </div>
 
-                        <button className="mt-6 w-full rounded-xl bg-sky-600 py-4 font-semibold text-white hover:bg-sky-700">
+                        <Link 
+                            to="/checkout"
+                            className="mt-6 block w-full rounded-xl bg-sky-600 py-4 text-center font-semibold text-white hover:bg-sky-700">
                             Proceed to Checkout
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 
 type ProductCardProps = {
@@ -49,9 +50,12 @@ function ProductCard({
                         Add to Cart
                     </button>
 
-                    <button className="rounded-lg border border-sky-600 px-4 text-sky-600 hover:bg-sky-50">
+                    <Link 
+                        to={`/product/${id}`}
+                        className="rounded-lg border border-sky-600 px-4 py-3 text-sky-600 hover:bg-sky-50"
+                    >
                         View
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>
